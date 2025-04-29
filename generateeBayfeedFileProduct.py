@@ -118,10 +118,11 @@ with open(file, encoding='utf8', errors='ignore') as f:
             except:
                 i = 18
                 j = 0
-                while i < 30:
-                    new_row[i] = "https://track.emega.com.au:8006/pictures/FUTURENORMALLOGO.jpg"
+                continue
+                # while i < 30:
+                    # new_row[i] = "https://track.emega.com.au:8006/pictures/FUTURENORMALLOGO.jpg"
 
-                    i += 1            
+                    # i += 1            
                 
             new_row[30] = 'Does not apply' 
             new_row[31] = 'Does not apply' 
@@ -148,9 +149,9 @@ with open(file, encoding='utf8', errors='ignore') as f:
             new_row[97] = category 
             new_row[98] = 'DEFAULT POSTAGE POLICY'
             new_row[99] = 'PAYMENT DEFAULT'
-            new_row[100] = 'DEFAULT RETURN POLICY'
+            new_row[100] = 'FREE 30 DAYS, SELLER, NO INTERNATIONAL'
             new_row[101] = price
-            new_row[141] = 'TimelessTreasuresAus.html'
+            new_row[141] = 'AuInfiniteStore.html'
             if len(images)>0:
                 new_row[142] = 'URL1='+images[0]
             new_rows.append(new_row)
