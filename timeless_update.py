@@ -1,14 +1,3 @@
-from selenium import webdriver
-from selenium.webdriver.common.by import By
-import time
-from parsel import Selector
-import re
-import csv
-from datetime import date
-from concurrent.futures import ThreadPoolExecutor
-import re
-import pandas as pd
-from extension import proxies
 import requests
 import json
 from base64 import b64encode
