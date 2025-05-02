@@ -70,68 +70,73 @@ while logic == True:
         updated_count = 0
 
         for i in data['inventoryItems']:
-            sku = i['sku']
-            response = requests.get(
-                f'https://api.priceline.com.au/occ/v2/priceline/products/{sku}?fields=code,maxOrderQuantity,ageRestricted,dinkus(FULL),discountedPrice(FULL),sisterClubPrice(FULL),stock(DEFAULT),metaDescription,brandName,scheduleMedicine3,name,summary,price(formattedValue,DEFAULT),images(galleryIndex,FULL),baseProduct,instructions,pillData(FULL),onePassPrice(FULL),promotionName,isCustomerEligibleForPromotion,tierPromotion,frame,user(FULL),DEFAULT,averageRating,classifications,manufacturer,numberOfReviews,categories(FULL),baseOptions,variantOptions,variantType,description,disclaimer,apiProductTab,whatitdoes,pdfDocs,whatelseyouneedtoknow,ingredients,warnings,colorVariants(FULL),mandatoryStatement,availableForPickup,url,priceRange,multidimensional,tags,dosageForm&lang=en&curr=AUD&timestamp=1743995384639',
-                headers=headers,
-            )
+            try:
+                sku = i['sku']
+                response = requests.get(
+                    f'https://api.priceline.com.au/occ/v2/priceline/products/{sku}?fields=code,maxOrderQuantity,ageRestricted,dinkus(FULL),discountedPrice(FULL),sisterClubPrice(FULL),stock(DEFAULT),metaDescription,brandName,scheduleMedicine3,name,summary,price(formattedValue,DEFAULT),images(galleryIndex,FULL),baseProduct,instructions,pillData(FULL),onePassPrice(FULL),promotionName,isCustomerEligibleForPromotion,tierPromotion,frame,user(FULL),DEFAULT,averageRating,classifications,manufacturer,numberOfReviews,categories(FULL),baseOptions,variantOptions,variantType,description,disclaimer,apiProductTab,whatitdoes,pdfDocs,whatelseyouneedtoknow,ingredients,warnings,colorVariants(FULL),mandatoryStatement,availableForPickup,url,priceRange,multidimensional,tags,dosageForm&lang=en&curr=AUD&timestamp=1743995384639',
+                    headers=headers,
+                )
 
-            # print(response.text)
-            data = json.loads(response.text)
-            price = data['price']['value']
-            price = round(price * 1.3, 2)
+                # print(response.text)
+                data = json.loads(response.text)
+                price = data['price']['value']
+                price = round(price * 1.3, 2)
 
-            stock = data['stock']['stockLevel']
+                stock = data['stock']['stockLevel']
 
-            one_pass = data['onePassFreeDeliveryEligible']
+                one_pass = data['onePassFreeDeliveryEligible']
 
-            if one_pass == False:
-                price += 10
+                if one_pass == False:
+                    price += 10
 
-            stock = min(int(stock), 3)
+                stock = min(int(stock), 3)
 
-            offer_id = get_offer(ebay_access_token, sku)  # Get the offer based on the sku
+                offer_id = get_offer(ebay_access_token, sku)  # Get the offer based on the sku
 
-            if offer_id is None:
-                print("offer id cant be found")
-                continue
+                if offer_id is None:
+                    print("offer id cant be found")
+                    continue
 
-            payload = {
-                "requests": [
-                    {
-                        "offers": [
-                            {
-                                "availableQuantity": stock,    
-                                "offerId": offer_id,
-                                "price": {
-                                    "currency": "AUD",
-                                    "value": price
+                payload = {
+                    "requests": [
+                        {
+                            "offers": [
+                                {
+                                    "availableQuantity": stock,    
+                                    "offerId": offer_id,
+                                    "price": {
+                                        "currency": "AUD",
+                                        "value": price
+                                    }
                                 }
-                            }
-                        ],
-                        "shipToLocationAvailability": {
-                            "quantity": stock
-                        },
-                        "sku": sku
-                    }
-                ]
-            }
+                            ],
+                            "shipToLocationAvailability": {
+                                "quantity": stock
+                            },
+                            "sku": sku
+                        }
+                    ]
+                }
 
-            payload_json = json.dumps(payload) 
+                payload_json = json.dumps(payload) 
 
-            update_url = 'https://api.ebay.com/sell/inventory/v1/bulk_update_price_quantity'
-            response = requests.post(update_url, 
-                                    headers={'Authorization': 'Bearer ' + ebay_access_token, 
-                                                        'Content-Type': 'application/json', 
-                                                        'Accept': 'application/json'}, 
-                                    data=payload_json)
-            
-            print(sku)
-            print(response.text)
+                update_url = 'https://api.ebay.com/sell/inventory/v1/bulk_update_price_quantity'
+                response = requests.post(update_url, 
+                                        headers={'Authorization': 'Bearer ' + ebay_access_token, 
+                                                            'Content-Type': 'application/json', 
+                                                            'Accept': 'application/json'}, 
+                                        data=payload_json)
+                
+                print(sku)
+                print(response.text)
 
-            updated_count += 1
-            print(updated_count)
-            # print('')
+                updated_count += 1
+                print(updated_count)
+            except Exception as e:
+                print(f"error: {e}")
+                updated_count += 1
+                print(updated_count)
+                pass
             if updated_count == 1000:
                 ebay_access_token = get_ebay_access_token()
                 updated_count = 0
