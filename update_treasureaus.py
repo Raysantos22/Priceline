@@ -60,6 +60,8 @@ ebay_access_token = get_ebay_access_token()
 inventory_list = []
 offset = 0
 logic = True
+error = 0
+total_updated = 0
 while logic == True:
     try:
         url = f"https://api.ebay.com/sell/inventory/v1/inventory_item?limit=200&offset={offset}"
@@ -131,10 +133,12 @@ while logic == True:
                 print(response.text)
 
                 updated_count += 1
+                total_updated += 1
                 print(updated_count)
             except Exception as e:
                 print(f"error: {e}")
                 updated_count += 1
+                total_updated += 1
                 print(updated_count)
                 pass
             if updated_count == 1000:
@@ -147,7 +151,12 @@ while logic == True:
         offset += 200
     except Exception as e:
         print(f"error: {e}")
+        error += 1
+        if error > 10:
+            break
         pass
+
+    print(f"Total updated: {total_updated}")
 
 
 
