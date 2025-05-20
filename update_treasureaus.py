@@ -82,14 +82,14 @@ while logic == True:
                 # print(response.text)
                 data = json.loads(response.text)
                 price = data['price']['value']
-                price = round(price * 1.3, 2)
+                price = round(price * 1.2, 2)
 
                 stock = data['stock']['stockLevel']
 
                 one_pass = data['onePassFreeDeliveryEligible']
 
                 if one_pass == False:
-                    price += 10
+                    price += 14
 
                 stock = min(int(stock), 3)
 
@@ -157,7 +157,6 @@ while logic == True:
         pass
 
     print(f"Total updated: {total_updated}")
-
 
 
 ebay_access_token = get_ebay_access_token()
