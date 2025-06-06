@@ -93,6 +93,9 @@ while logic == True:
 
                 stock = min(int(stock), 3)
 
+                if stock == 1:
+                    stock = 0
+
                 offer_id = get_offer(ebay_access_token, sku)  # Get the offer based on the sku
 
                 if offer_id is None:

@@ -3,7 +3,7 @@ import json
 import csv
 import time
 
-with open(f'sku_list_2.csv', 'w', newline='', encoding='utf8', errors='ignore') as f:
+with open(f'sku_list_3.csv', 'w', newline='', encoding='utf8', errors='ignore') as f:
 # with open(f'test.csv', 'a', newline='', encoding='utf8', errors='ignore') as f:
     writer = csv.writer(f)
     writer.writerow(['sku'])
@@ -52,7 +52,7 @@ for cat in cats:
         for i in items:
             sku = i['code']
 
-            with open(f'sku_list_2.csv', 'a', newline='', encoding='utf8', errors='ignore') as f:
+            with open(f'sku_list_3.csv', 'a', newline='', encoding='utf8', errors='ignore') as f:
                 writer = csv.writer(f)
                 writer.writerow([sku])
 
