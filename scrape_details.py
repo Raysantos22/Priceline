@@ -4,9 +4,14 @@ import csv
 import pandas as pd
 import time
 
-df = pd.read_csv('./sku_list_2.csv')
+from datetime import datetime
 
-with open(f'priceline_product_list_2.csv', 'w', newline='', encoding='utf8', errors='ignore') as f:
+# get today's date in the format YYYYMMDD
+today = datetime.today().strftime("%Y%m%d")
+
+df = pd.read_csv('./sku_list_20250925_filtered.csv')
+
+with open(f'priceline-product_list_{today}.csv', 'w', newline='', encoding='utf8', errors='ignore') as f:
     writer = csv.writer(f)
     writer.writerow(['sku', 'title', 'stock', 'url', 'price', 'one_pass', 'description', 'brand', 'image_url', 'category', 'more_info', 'instructions & ingredients'])
 
@@ -90,7 +95,7 @@ for index, row in df.iterrows():
         
         print(title, price, stock, url, one_pass, description, sku, brand, image_urls)
 
-        with open(f'priceline_product_list_2.csv', 'a', newline='', encoding='utf8', errors='ignore') as f:
+        with open(f'priceline-product_list_{today}.csv', 'a', newline='', encoding='utf8', errors='ignore') as f:
             writer = csv.writer(f)
             writer.writerow([sku, title, stock, url, price, one_pass, description, brand, image_urls, category, more_info, instructions_and_ingredients])
         

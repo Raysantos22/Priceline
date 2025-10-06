@@ -2,7 +2,13 @@ import pandas as pd
 import json
 import requests
 from base64 import b64encode
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
+CLIENT_ID = os.getenv("CLIENT_ID")
+CLIENT_SECRET = os.getenv("CLIENT_SECRET")
+EBAY_REFRESH_TOKEN = os.getenv("AUINFINITE_EBAY_REFRESH_TOKEN")
 
 df = pd.read_csv('./auinfinite-all-active-listings-report-2025-05-01-13222904106.csv')
 
@@ -161,7 +167,6 @@ while logic == True:
         pass
     
     print(f"Total updated: {total_updated}")
-
 
 ebay_access_token = get_ebay_access_token()
 updated_count = 0

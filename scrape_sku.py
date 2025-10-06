@@ -2,8 +2,12 @@ import requests
 import json
 import csv
 import time
+from datetime import datetime
 
-with open(f'sku_list_3.csv', 'w', newline='', encoding='utf8', errors='ignore') as f:
+# get today's date in the format YYYYMMDD
+today = datetime.today().strftime("%Y%m%d")
+
+with open(f'sku_list_{today}.csv', 'w', newline='', encoding='utf8', errors='ignore') as f:
 # with open(f'test.csv', 'a', newline='', encoding='utf8', errors='ignore') as f:
     writer = csv.writer(f)
     writer.writerow(['sku'])
@@ -52,7 +56,7 @@ for cat in cats:
         for i in items:
             sku = i['code']
 
-            with open(f'sku_list_3.csv', 'a', newline='', encoding='utf8', errors='ignore') as f:
+            with open(f'sku_list_{today}.csv', 'a', newline='', encoding='utf8', errors='ignore') as f:
                 writer = csv.writer(f)
                 writer.writerow([sku])
 
@@ -63,6 +67,6 @@ for cat in cats:
             print(len(items))
             logic = False
         
-        time.sleep(1.5)
+        time.sleep(0.5)
 
     print(f"{cat} is done")

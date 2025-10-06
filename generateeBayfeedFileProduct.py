@@ -9,7 +9,7 @@ today = date.today()
 d = today.strftime('%Y%m%d')
 
 template = 'product-template.csv'
-file = 'priceline_product_list_2.csv'
+file = 'auinfinite_products_20250916.csv'
 
 new_rows = []
 with open(template, encoding='utf8', errors='ignore') as f:
@@ -25,7 +25,7 @@ with open(file, encoding='utf8', errors='ignore') as f:
         if line[0] != 'sku':
             if line[0] == '' or line[4] == '':
                 continue
-            sku = line[0]
+            sku = "PL_" + line[0]
             # inner_text = line[3].replace(" per ", " ")
             # packs = line[3].split()[0]
 
@@ -147,7 +147,7 @@ with open(file, encoding='utf8', errors='ignore') as f:
             new_row[95] = stock
             new_row[96] = 'EBAY_AU'
             new_row[97] = category 
-            new_row[98] = 'DEFAULT POSTAGE POLICY'
+            new_row[98] = 'FREE POSTAGE NO EXPRESS'
             new_row[99] = 'PAYMENT DEFAULT'
             new_row[100] = 'FREE 30 DAYS, SELLER, NO INTERNATIONAL'
             new_row[101] = price
@@ -160,7 +160,7 @@ with open(file, encoding='utf8', errors='ignore') as f:
 
 print(len(new_rows))
 
-with open('priceline-product-'+d+'.csv', 'w', newline='', encoding='utf8', errors='ignore') as f:
+with open('auinfinite_feeds_'+d+'.csv', 'w', newline='', encoding='utf8', errors='ignore') as f:
     writer = csv.writer(f)
     writer.writerows(new_rows)
     

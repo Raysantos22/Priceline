@@ -2,14 +2,16 @@ import pandas as pd
 import json
 import requests
 from base64 import b64encode
-
+import os
+from dotenv import load_dotenv
+load_dotenv()
 
 df = pd.read_csv('./eBay-all-active-listings-report-2025-04-23-12236060727.csv')
 
 # Constants
-CLIENT_ID = 'Xiaochua-app-PRD-4f2fb35bc-3dc42d8a'
-CLIENT_SECRET = 'PRD-f2fb35bcdace-dfae-4064-810f-0dc2'
-EBAY_REFRESH_TOKEN = 'v^1.1#i^1#r^1#p^3#f^0#I^3#t^Ul4xMF82OkEzRTNDQkIxN0I4RjFGQ0RENjhGOTQ3REVFRDAyRTI4XzFfMSNFXjI2MA=='
+CLIENT_ID = os.getenv("CLIENT_ID")
+CLIENT_SECRET = os.getenv("CLIENT_SECRET")
+EBAY_REFRESH_TOKEN = os.getenv("FABFINDS_EBAY_REFRESH_TOKEN")
 
 headers = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:137.0) Gecko/20100101 Firefox/137.0',
