@@ -3,3 +3,9 @@
 *.key
 config*.json
 secrets*.json
+*.rar
+*.csv
+automation/
+*.json
+*.csv
+*.rar
